@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>آکادمی بوکس طوفان</title>
+<style>
+:root{--bg:#101010;--panel:#1b1b1b;--panel2:#242424;--red:#bd2028;--white:#f4f4f4;--muted:#aaa;--line:#393939}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{padding:22px 18px;background:linear-gradient(130deg,#171717,#31090c);border-bottom:1px solid #542025}
+.wrap{max-width:980px;margin:auto;padding:18px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:48px;height:48px;border-radius:14px;background:var(--red);display:grid;place-items:center;font-size:25px;font-weight:bold}
+h1,h2,h3,p{margin:0 0 10px}.brand small,.muted{color:var(--muted)}.hero{padding:28px 0}.hero h1{font-size:clamp(25px,5vw,42px);line-height:1.4}.hero p{color:#ccc}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.btn{border:1px solid var(--line);background:var(--panel2);color:white;padding:10px 15px;border-radius:10px;cursor:pointer;font:inherit}.btn.active,.btn.primary{background:var(--red);border-color:var(--red)}.btn:hover{filter:brightness(1.12)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;margin:12px 0}.stat{font-size:27px;font-weight:bold}.muted{font-size:13px}
+input,textarea{width:100%;background:#111;color:white;border:1px solid #484848;border-radius:9px;padding:12px;font:inherit;margin:5px 0 12px}
+label{display:block;color:#ddd;font-size:14px}.progress{height:9px;background:#444;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--red);width:0}
+.lesson{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:11px 0;border-bottom:1px solid #333}.lesson:last-child{border:0}.lesson input{width:20px;margin:0;accent-color:var(--red)}
+footer{text-align:center;color:#888;padding:28px 10px;font-size:12px}.hidden{display:none!important}.tag{display:inline-block;background:#332023;color:#ffb7bb;border-radius:20px;padding:2px 10px;font-size:12px}
+@media(max-width:520px){.wrap{padding:14px}.btn{flex:1}}
+</style></head>
+<body>
+<header><div class="wrap">
+<div class="brand"><div class="mark">T</div><div><h2 style="margin:0">TOOFAN</h2><small>آکادمی آنلاین بوکس</small></div></div>
+<div class="hero"><span class="tag">قدرت • تکنیک • قهرمانی</span><h1>بوکس را اصولی یاد بگیر.</h1><p>آموزش بوکس به زبان فارسی با مربیگری مرتضی یونسی</p></div>
+</div></header>
+<main class="wrap">
+<nav><button class="btn active" data-tab="student">پنل هنرجو</button><button class="btn" data-tab="coach">پنل مربی</button></nav>
+<section id="student">
+<div class="grid">
+<div class="card"><div class="muted">دوره فعال</div><h2 id="courseTitleStudent">آموزش بوکس از صفر</h2><span class="muted">مدرس: مرتضی یونسی</span></div>
+<div class="card"><div class="muted">پیشرفت دوره</div><div class="stat" id="percent">۰٪</div><div class="progress"><span id="bar"></span></div><div class="muted" id="count">۰ جلسه از ۱۰ جلسه</div></div>
+</div>
+<div class="card"><h2>جلسات آموزشی</h2><div id="studentLessons"></div></div>
+<div class="card"><h3>درباره مربی</h3><p>مرتضی یونسی، مربی و بنیان‌گذار آکادمی بوکس طوفان، با سال‌ها سابقه فعالیت و مربیگری در رشته بوکس.</p></div>
+</section>
+<section id="coach" class="hidden">
+<div class="card"><span class="tag">مدیریت آکادمی</span><h2>پنل مربی — مرتضی یونسی</h2><p class="muted">مدیریت عنوان دوره و فهرست جلسات آموزشی</p>
+<label for="courseTitle">عنوان دوره</label><input id="courseTitle" value="آموزش بوکس از صفر">
+<button class="btn primary" id="saveTitle">ذخیره عنوان دوره</button></div>
+<div class="card"><h3>افزودن جلسه</h3><label for="lessonName">نام جلسه جدید</label><input id="lessonName" placeholder="مثلاً آموزش دفاع پایه">
+<button class="btn primary" id="addLesson">افزودن به دوره</button><p class="muted" id="feedback" aria-live="polite"></p></div>
+<div class="card"><h3>مدیریت جلسات</h3><div id="coachLessons"></div></div>
+<div class="card"><h3>درباره آکادمی</h3><p>آکادمی بوکس طوفان؛ آموزش اصولی بوکس برای فارسی‌زبانان سراسر جهان.</p></div>
+</section>
+</main><footer>TOOFAN BOXING ACADEMY · POWER • TECHNIQUE • CHAMPION</footer>
+<script>
+const defaults=["آشنایی با بوکس و تجهیزات","گارد و استقرار صحیح","تعادل و جابه‌جایی پا","آموزش ضربه جَب","آموزش ضربه کراس","هوک و آپرکات","ترکیب ضربات","دفاع و حرکت سر","تمرین روی کیسه","مرور و ارزیابی تکنیک"];
+let lessons=JSON.parse(localStorage.getItem("toofan_lessons")||"null")||defaults;
+let completed=JSON.parse(localStorage.getItem("toofan_done")||"[]");
+let course=localStorage.getItem("toofan_course")||"آموزش بوکس از صفر";
+const fa=n=>new Intl.NumberFormat("fa-IR").format(n);
+function persist(){localStorage.setItem("toofan_lessons",JSON.stringify(lessons));localStorage.setItem("toofan_done",JSON.stringify(completed));localStorage.setItem("toofan_course",course)}
+function render(){
+ document.getElementById("courseTitleStudent").textContent=course;document.getElementById("courseTitle").value=course;
+ const pct=lessons.length?Math.round(completed.filter(i=>i<lessons.length).length/lessons.length*100):0;
+ document.getElementById("percent").textContent=fa(pct)+"٪";document.getElementById("bar").style.width=pct+"%";
+ document.getElementById("count").textContent=fa(completed.length)+" جلسه از "+fa(lessons.length)+" جلسه";
+ document.getElementById("studentLessons").innerHTML=lessons.map((x,i)=>`<div class="lesson"><div><b>${fa(i+1)}. ${esc(x)}</b><div class="muted">جلسه آموزشی</div></div><input aria-label="تکمیل جلسه" type="checkbox" ${completed.includes(i)?"checked":""} onchange="toggleDone(${i},this.checked)"></div>`).join("");
+ document.getElementById("coachLessons").innerHTML=lessons.map((x,i)=>`<div class="lesson"><b>${fa(i+1)}. ${esc(x)}</b><button class="btn" onclick="removeLesson(${i})">حذف</button></div>`).join("");
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toggleDone(i,v){completed=v?[...new Set([...completed,i])]:completed.filter(x=>x!==i);persist();render()}
+function removeLesson(i){lessons.splice(i,1);completed=completed.filter(x=>x!==i).map(x=>x>i?x-1:x);persist();render()}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("student").classList.toggle("hidden",b.dataset.tab!=="student");document.getElementById("coach").classList.toggle("hidden",b.dataset.tab!=="coach")}));
+document.getElementById("saveTitle").onclick=()=>{course=document.getElementById("courseTitle").value.trim()||"آموزش بوکس از صفر";persist();render();document.getElementById("feedback").textContent="عنوان دوره ذخیره شد."};
+document.getElementById("addLesson").onclick=()=>{const v=document.getElementById("lessonName").value.trim();if(!v)return;lessons.push(v);document.getElementById("lessonName").value="";persist();render();document.getElementById("feedback").textContent="جلسه به فهرست اضافه شد."};
+render();
+</script></body></html>
