@@ -1,0 +1,11 @@
+{
+  "name": "آکادمی بوکس طوفان",
+  "short_name": "بوکس طوفان",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#141414",
+  "theme_color": "#141414",
+  "icons": [{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
