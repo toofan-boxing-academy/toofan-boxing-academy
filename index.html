@@ -1,69 +1,588 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111111">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141414">
 <title>آکادمی بوکس طوفان</title>
 <style>
-:root{--bg:#101010;--panel:#1b1b1b;--panel2:#242424;--red:#bd2028;--white:#f4f4f4;--muted:#aaa;--line:#393939}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
-header{padding:22px 18px;background:linear-gradient(130deg,#171717,#31090c);border-bottom:1px solid #542025}
-.wrap{max-width:980px;margin:auto;padding:18px}
-.brand{display:flex;align-items:center;gap:12px}.mark{width:48px;height:48px;border-radius:14px;background:var(--red);display:grid;place-items:center;font-size:25px;font-weight:bold}
-h1,h2,h3,p{margin:0 0 10px}.brand small,.muted{color:var(--muted)}.hero{padding:28px 0}.hero h1{font-size:clamp(25px,5vw,42px);line-height:1.4}.hero p{color:#ccc}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.btn{border:1px solid var(--line);background:var(--panel2);color:white;padding:10px 15px;border-radius:10px;cursor:pointer;font:inherit}.btn.active,.btn.primary{background:var(--red);border-color:var(--red)}.btn:hover{filter:brightness(1.12)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;margin:12px 0}.stat{font-size:27px;font-weight:bold}.muted{font-size:13px}
-input,textarea{width:100%;background:#111;color:white;border:1px solid #484848;border-radius:9px;padding:12px;font:inherit;margin:5px 0 12px}
-label{display:block;color:#ddd;font-size:14px}.progress{height:9px;background:#444;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--red);width:0}
-.lesson{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:11px 0;border-bottom:1px solid #333}.lesson:last-child{border:0}.lesson input{width:20px;margin:0;accent-color:var(--red)}
-footer{text-align:center;color:#888;padding:28px 10px;font-size:12px}.hidden{display:none!important}.tag{display:inline-block;background:#332023;color:#ffb7bb;border-radius:20px;padding:2px 10px;font-size:12px}
-@media(max-width:520px){.wrap{padding:14px}.btn{flex:1}}
-</style></head>
-<body>
-<header><div class="wrap">
-<div class="brand"><div class="mark">T</div><div><h2 style="margin:0">TOOFAN</h2><small>آکادمی آنلاین بوکس</small></div></div>
-<div class="hero"><span class="tag">قدرت • تکنیک • قهرمانی</span><h1>بوکس را اصولی یاد بگیر.</h1><p>آموزش بوکس به زبان فارسی با مربیگری مرتضی یونسی</p></div>
-</div></header>
-<main class="wrap">
-<nav><button class="btn active" data-tab="student">پنل هنرجو</button><button class="btn" data-tab="coach">پنل مربی</button></nav>
-<section id="student">
-<div class="grid">
-<div class="card"><div class="muted">دوره فعال</div><h2 id="courseTitleStudent">آموزش بوکس از صفر</h2><span class="muted">مدرس: مرتضی یونسی</span></div>
-<div class="card"><div class="muted">پیشرفت دوره</div><div class="stat" id="percent">۰٪</div><div class="progress"><span id="bar"></span></div><div class="muted" id="count">۰ جلسه از ۱۰ جلسه</div></div>
-</div>
-<div class="card"><h2>جلسات آموزشی</h2><div id="studentLessons"></div></div>
-<div class="card"><h3>درباره مربی</h3><p>مرتضی یونسی، مربی و بنیان‌گذار آکادمی بوکس طوفان، با سال‌ها سابقه فعالیت و مربیگری در رشته بوکس.</p></div>
-</section>
-<section id="coach" class="hidden">
-<div class="card"><span class="tag">مدیریت آکادمی</span><h2>پنل مربی — مرتضی یونسی</h2><p class="muted">مدیریت عنوان دوره و فهرست جلسات آموزشی</p>
-<label for="courseTitle">عنوان دوره</label><input id="courseTitle" value="آموزش بوکس از صفر">
-<button class="btn primary" id="saveTitle">ذخیره عنوان دوره</button></div>
-<div class="card"><h3>افزودن جلسه</h3><label for="lessonName">نام جلسه جدید</label><input id="lessonName" placeholder="مثلاً آموزش دفاع پایه">
-<button class="btn primary" id="addLesson">افزودن به دوره</button><p class="muted" id="feedback" aria-live="polite"></p></div>
-<div class="card"><h3>مدیریت جلسات</h3><div id="coachLessons"></div></div>
-<div class="card"><h3>درباره آکادمی</h3><p>آکادمی بوکس طوفان؛ آموزش اصولی بوکس برای فارسی‌زبانان سراسر جهان.</p></div>
-</section>
-</main><footer>TOOFAN BOXING ACADEMY · POWER • TECHNIQUE • CHAMPION</footer>
-<script>
-const defaults=["آشنایی با بوکس و تجهیزات","گارد و استقرار صحیح","تعادل و جابه‌جایی پا","آموزش ضربه جَب","آموزش ضربه کراس","هوک و آپرکات","ترکیب ضربات","دفاع و حرکت سر","تمرین روی کیسه","مرور و ارزیابی تکنیک"];
-let lessons=JSON.parse(localStorage.getItem("toofan_lessons")||"null")||defaults;
-let completed=JSON.parse(localStorage.getItem("toofan_done")||"[]");
-let course=localStorage.getItem("toofan_course")||"آموزش بوکس از صفر";
-const fa=n=>new Intl.NumberFormat("fa-IR").format(n);
-function persist(){localStorage.setItem("toofan_lessons",JSON.stringify(lessons));localStorage.setItem("toofan_done",JSON.stringify(completed));localStorage.setItem("toofan_course",course)}
-function render(){
- document.getElementById("courseTitleStudent").textContent=course;document.getElementById("courseTitle").value=course;
- const pct=lessons.length?Math.round(completed.filter(i=>i<lessons.length).length/lessons.length*100):0;
- document.getElementById("percent").textContent=fa(pct)+"٪";document.getElementById("bar").style.width=pct+"%";
- document.getElementById("count").textContent=fa(completed.length)+" جلسه از "+fa(lessons.length)+" جلسه";
- document.getElementById("studentLessons").innerHTML=lessons.map((x,i)=>`<div class="lesson"><div><b>${fa(i+1)}. ${esc(x)}</b><div class="muted">جلسه آموزشی</div></div><input aria-label="تکمیل جلسه" type="checkbox" ${completed.includes(i)?"checked":""} onchange="toggleDone(${i},this.checked)"></div>`).join("");
- document.getElementById("coachLessons").innerHTML=lessons.map((x,i)=>`<div class="lesson"><b>${fa(i+1)}. ${esc(x)}</b><button class="btn" onclick="removeLesson(${i})">حذف</button></div>`).join("");
+:root {
+  --bg:#141414;
+  --panel:#202020;
+  --red:#B82025;
+  --white:#F3F3F3;
+  --muted:#aaa;
+  --line:#393939;
 }
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function toggleDone(i,v){completed=v?[...new Set([...completed,i])]:completed.filter(x=>x!==i);persist();render()}
-function removeLesson(i){lessons.splice(i,1);completed=completed.filter(x=>x!==i).map(x=>x>i?x-1:x);persist();render()}
-document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("student").classList.toggle("hidden",b.dataset.tab!=="student");document.getElementById("coach").classList.toggle("hidden",b.dataset.tab!=="coach")}));
-document.getElementById("saveTitle").onclick=()=>{course=document.getElementById("courseTitle").value.trim()||"آموزش بوکس از صفر";persist();render();document.getElementById("feedback").textContent="عنوان دوره ذخیره شد."};
-document.getElementById("addLesson").onclick=()=>{const v=document.getElementById("lessonName").value.trim();if(!v)return;lessons.push(v);document.getElementById("lessonName").value="";persist();render();document.getElementById("feedback").textContent="جلسه به فهرست اضافه شد."};
-render();
- <script src="./config.js"></script>
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:Tahoma,Arial,sans-serif;line-height:1.9
+}
+header{
+  background:linear-gradient(130deg,#171717,#390b0e);
+  padding:20px;border-bottom:1px solid #542025
+}
+.wrap{max-width:1050px;margin:auto;padding:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{
+  width:48px;height:48px;border-radius:13px;background:var(--red);
+  display:grid;place-items:center;font-size:25px;font-weight:bold
+}
+h1,h2,h3,p{margin:0 0 10px}
+.hero{padding:25px 0}
+.hero h1{font-size:clamp(25px,5vw,40px)}
+.muted{color:var(--muted);font-size:13px}
+.tag{
+  display:inline-block;background:#382023;color:#ffc0c2;
+  border-radius:20px;padding:3px 12px;font-size:12px
+}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+button{
+  border:1px solid var(--line);background:#292929;color:white;
+  padding:10px 15px;border-radius:10px;cursor:pointer;font:inherit
+}
+button.primary,button.active{background:var(--red);border-color:var(--red)}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px
+}
+.card{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:15px;padding:17px;margin:12px 0
+}
+label{display:block;color:#ddd;font-size:14px;margin-top:8px}
+input,textarea,select{
+  width:100%;background:#111;color:white;border:1px solid #484848;
+  border-radius:9px;padding:12px;font:inherit;margin:5px 0 12px
+}
+textarea{min-height:90px}
+.lesson{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:12px 0;border-bottom:1px solid #333
+}
+.hidden{display:none!important}
+.notice{
+  padding:12px;border-radius:10px;background:#292929;
+  border:1px solid #484848;margin:10px 0
+}
+.danger{background:#762025}
+footer{text-align:center;color:#888;padding:30px 10px;font-size:12px}
+@media(max-width:520px){
+  .wrap{padding:12px}
+  nav button{flex:1 1 42%}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+  <div class="brand">
+    <div class="mark">T</div>
+    <div>
+      <h2>TOOFAN</h2>
+      <small>آکادمی آنلاین بوکس</small>
+    </div>
+  </div>
+  <div class="hero">
+    <span class="tag">قدرت • تکنیک • قهرمانی</span>
+    <h1>آکادمی بوکس طوفان</h1>
+    <p>آموزش بوکس به زبان فارسی با مربیگری مرتضی یونسی</p>
+    <p class="muted">با سال‌ها سابقه فعالیت و مربیگری در رشته بوکس</p>
+  </div>
+</div>
+</header>
+
+<main class="wrap">
+
+<div id="status" class="notice">در حال بررسی اتصال...</div>
+
+<nav>
+  <button class="active" data-page="home">خانه</button>
+  <button data-page="boxing">آموزش بوکس</button>
+  <button data-page="fitness">تمرین بدنی</button>
+  <button data-page="nutrition">تغذیه و رژیم</button>
+  <button data-page="competitions">مسابقات</button>
+  <button data-page="students">هنرجویان</button>
+  <button data-page="courses">دوره‌ها</button>
+  <button data-page="coach">پنل مربی</button>
+</nav>
+
+<section id="home" class="page">
+  <div class="grid">
+    <div class="card">
+      <h3>آموزش بوکس</h3>
+      <p class="muted">از مبتدی تا پیشرفته</p>
+      <button onclick="showPage('boxing')">مشاهده</button>
+    </div>
+    <div class="card">
+      <h3>تمرین بدنی</h3>
+      <p class="muted">قدرت، سرعت و استقامت</p>
+      <button onclick="showPage('fitness')">مشاهده</button>
+    </div>
+    <div class="card">
+      <h3>تغذیه و رژیم</h3>
+      <p class="muted">تغذیه ورزشی و برنامه غذایی</p>
+      <button onclick="showPage('nutrition')">مشاهده</button>
+    </div>
+    <div class="card">
+      <h3>مسابقات</h3>
+      <p class="muted">تقویم و نتایج مسابقات</p>
+      <button onclick="showPage('competitions')">مشاهده</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>آموزش بوکس از صفر</h2>
+    <p>مدرس: مرتضی یونسی</p>
+    <button class="primary" onclick="showPage('courses')">ورود به دوره‌ها</button>
+  </div>
+
+  <div class="card">
+    <h3>درباره مربی</h3>
+    <p>مرتضی یونسی، مربی و بنیان‌گذار آکادمی بوکس طوفان، با سال‌ها سابقه فعالیت و مربیگری در رشته بوکس.</p>
+  </div>
+</section>
+
+<section id="boxing" class="page hidden">
+  <div class="card">
+    <h2>آموزش بوکس</h2>
+    <div id="boxingLessons"></div>
+  </div>
+  <div class="notice">
+    اسپارینگ و تمرین مبارزه فقط زیر نظر مربی حضوری انجام شود.
+  </div>
+</section>
+
+<section id="fitness" class="page hidden">
+  <div class="card">
+    <h2>تمرین بدنی و آمادگی جسمانی</h2>
+    <div class="grid">
+      <div class="card">قدرت و عضله‌سازی</div>
+      <div class="card">سرعت و چابکی</div>
+      <div class="card">استقامت</div>
+      <div class="card">دویدن و هوازی</div>
+      <div class="card">انعطاف‌پذیری</div>
+      <div class="card">ریکاوری</div>
+    </div>
+  </div>
+</section>
+
+<section id="nutrition" class="page hidden">
+  <div class="card">
+    <h2>تغذیه و رژیم ورزشی</h2>
+    <div class="grid">
+      <div class="card">اصول تغذیه ورزشکار</div>
+      <div class="card">وعده‌های غذایی</div>
+      <div class="card">آب‌رسانی</div>
+      <div class="card">تغذیه قبل و بعد تمرین</div>
+      <div class="card">مدیریت وزن ایمن</div>
+      <div class="card">ریکاوری و خواب</div>
+    </div>
+    <p class="muted">
+      برنامه غذایی اختصاصی باید متناسب با شرایط هر ورزشکار تنظیم شود.
+    </p>
+  </div>
+</section>
+
+<section id="competitions" class="page hidden">
+  <div class="card">
+    <h2>مسابقات و افتخارات</h2>
+    <p>تقویم مسابقات، ثبت‌نام، نتایج و افتخارات آکادمی در این قسمت قرار می‌گیرد.</p>
+    <div class="notice">هنوز مسابقه‌ای ثبت نشده است.</div>
+  </div>
+</section>
+
+<section id="students" class="page hidden">
+  <div class="card">
+    <h2>پنل هنرجویان</h2>
+    <p>حساب کاربری، سوابق تمرین، پیشرفت و اشتراک هنرجویان در این بخش قرار می‌گیرد.</p>
+    <div class="notice">ورود هنرجو هنوز راه‌اندازی نشده است.</div>
+  </div>
+</section>
+
+<section id="courses" class="page hidden">
+  <div class="card">
+    <h2>دوره‌های آموزشی</h2>
+    <div id="courseList">در حال دریافت دوره‌ها...</div>
+  </div>
+  <div class="card">
+    <h3 id="selectedCourseTitle">جلسات دوره</h3>
+    <div id="studentLessons"></div>
+  </div>
+</section>
+
+<section id="coach" class="page hidden">
+
+  <div id="loginBox" class="card">
+    <span class="tag">ورود مربی</span>
+    <h2>مدیریت آکادمی</h2>
+    <label>ایمیل مربی</label>
+    <input id="email" type="email">
+    <label>رمز عبور</label>
+    <input id="password" type="password">
+    <button class="primary" id="loginBtn">ورود</button>
+    <p id="loginMessage" class="muted"></p>
+  </div>
+
+  <div id="coachPanel" class="hidden">
+
+    <div class="card">
+      <h2>پنل مربی — مرتضی یونسی</h2>
+      <p id="coachName"></p>
+      <button id="logoutBtn" class="danger">خروج</button>
+    </div>
+
+    <div class="card">
+      <h3>افزودن دوره</h3>
+      <label>عنوان دوره</label>
+      <input id="courseTitle" value="آموزش بوکس از صفر">
+      <label>توضیحات</label>
+      <textarea id="courseDescription"></textarea>
+      <label>سطح دوره</label>
+      <select id="courseLevel">
+        <option value="beginner">مبتدی</option>
+        <option value="intermediate">متوسط</option>
+        <option value="advanced">پیشرفته</option>
+      </select>
+      <button class="primary" id="saveCourseBtn">ذخیره دوره</button>
+      <p id="coachMessage" class="muted"></p>
+    </div>
+
+    <div class="card">
+      <h3>افزودن جلسه</h3>
+      <label>عنوان جلسه</label>
+      <input id="lessonName">
+      <label>توضیحات</label>
+      <textarea id="lessonDescription"></textarea>
+      <label>لینک ویدئو</label>
+      <input id="lessonVideo" type="url">
+      <button class="primary" id="addLessonBtn">افزودن جلسه</button>
+    </div>
+
+    <div class="card">
+      <h3>جلسات دوره</h3>
+      <div id="coachLessons"></div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+TOOFAN BOXING ACADEMY · POWER • TECHNIQUE • CHAMPION
+</footer>
+
+<script src="./config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./app.js"></script>
+
+<script>
+const $ = id => document.getElementById(id);
+const fa = n => new Intl.NumberFormat("fa-IR").format(n);
+
+const defaults = [
+  "آشنایی با بوکس و تجهیزات",
+  "گارد و استقرار صحیح",
+  "تعادل و جابه‌جایی پا",
+  "آموزش ضربه جَب",
+  "آموزش ضربه کراس",
+  "هوک و آپرکات",
+  "ترکیب ضربات",
+  "دفاع و حرکت سر",
+  "تمرین روی کیسه",
+  "مرور و ارزیابی تکنیک"
+];
+
+let db = window.toofanDB || null;
+let currentUser = null;
+let currentCourse = null;
+let courses = [];
+let lessons = [];
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
+}
+
+function showMessage(id, text) {
+  $(id).textContent = text;
+}
+
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.add("hidden");
+  });
+
+  $(id).classList.remove("hidden");
+
+  document.querySelectorAll("[data-page]").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === id);
+  });
+
+  if (id === "courses") loadCourses();
+}
+
+document.querySelectorAll("[data-page]").forEach(button => {
+  button.onclick = () => showPage(button.dataset.page);
+});
+
+$("boxingLessons").innerHTML = defaults.map((title, index) =>
+  `<div class="lesson"><b>${fa(index + 1)}. ${title}</b></div>`
+).join("");
+
+async function loadCourses() {
+  if (!db) {
+    $("courseList").textContent = "اتصال پایگاه داده برقرار نیست.";
+    return;
+  }
+
+  const {data, error} = await db
+    .from("courses")
+    .select("*")
+    .eq("is_published", true)
+    .order("created_at");
+
+  if (error) {
+    $("courseList").textContent = "خطا: " + error.message;
+    return;
+  }
+
+  courses = data || [];
+
+  $("courseList").innerHTML = courses.map(course =>
+    `<div class="card">
+      <h3>${escapeHTML(course.title)}</h3>
+      <p>${escapeHTML(course.description || "")}</p>
+      <button onclick="selectCourse(${Number(course.id)})">
+        مشاهده جلسات
+      </button>
+    </div>`
+  ).join("") || "دوره منتشرشده‌ای وجود ندارد.";
+
+  if (courses.length && !currentCourse) {
+    await selectCourse(courses[0].id);
+  }
+}
+
+async function selectCourse(id) {
+  currentCourse = courses.find(course =>
+    Number(course.id) === Number(id)
+  );
+
+  if (!currentCourse) return;
+
+  $("selectedCourseTitle").textContent = currentCourse.title;
+
+  const {data, error} = await db
+    .from("lessons")
+    .select("*")
+    .eq("course_id", id)
+    .order("sort_order");
+
+  if (error) {
+    $("studentLessons").textContent = error.message;
+    return;
+  }
+
+  lessons = data || [];
+
+  $("studentLessons").innerHTML = lessons.map((lesson, index) =>
+    `<div class="lesson">
+      <div>
+        <b>${fa(index + 1)}. ${escapeHTML(lesson.title)}</b>
+        <div class="muted">${escapeHTML(lesson.description || "")}</div>
+      </div>
+      ${lesson.video_url
+        ? `<a href="${escapeHTML(lesson.video_url)}" target="_blank" rel="noopener">ویدئو</a>`
+        : ""}
+    </div>`
+  ).join("") || "جلسه‌ای ثبت نشده است.";
+
+  $("coachLessons").innerHTML = lessons.map((lesson, index) =>
+    `<div class="lesson">
+      <b>${fa(index + 1)}. ${escapeHTML(lesson.title)}</b>
+      <button onclick="deleteLesson(${Number(lesson.id)})">حذف</button>
+    </div>`
+  ).join("");
+}
+
+async function verifyCoach(user) {
+  const {data, error} = await db
+    .from("profiles")
+    .select("full_name,role")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (error || !data || data.role !== "coach") {
+    showMessage("status", "این حساب دسترسی مربی ندارد.");
+    await db.auth.signOut();
+    return false;
+  }
+
+  currentUser = user;
+  $("loginBox").classList.add("hidden");
+  $("coachPanel").classList.remove("hidden");
+  $("coachName").textContent = "خوش آمدید " + data.full_name;
+  showMessage("status", "ورود مربی موفق بود.");
+
+  return true;
+}
+
+async function start() {
+  if (!db) {
+    showMessage("status", "تنظیمات اتصال سوپابیس یا کتابخانه آن پیدا نشد.");
+    return;
+  }
+
+  showMessage("status", "اتصال سوپابیس برقرار است.");
+
+  const {data} = await db.auth.getSession();
+
+  if (data.session) {
+    await verifyCoach(data.session.user);
+  }
+
+  await loadCourses();
+}
+
+$("loginBtn").onclick = async () => {
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  if (!email || !password) {
+    showMessage("loginMessage", "ایمیل و رمز عبور را وارد کن.");
+    return;
+  }
+
+  $("loginBtn").disabled = true;
+
+  const {data, error} = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  $("loginBtn").disabled = false;
+
+  if (error) {
+    showMessage("loginMessage", "خطا در ورود: " + error.message);
+    return;
+  }
+
+  if (await verifyCoach(data.user)) {
+    showPage("coach");
+  }
+};
+
+$("logoutBtn").onclick = async () => {
+  await db.auth.signOut();
+  currentUser = null;
+  $("coachPanel").classList.add("hidden");
+  $("loginBox").classList.remove("hidden");
+  showPage("home");
+};
+
+$("saveCourseBtn").onclick = async () => {
+  if (!currentUser) return;
+
+  const title = $("courseTitle").value.trim();
+
+  if (!title) {
+    showMessage("coachMessage", "عنوان دوره را وارد کن.");
+    return;
+  }
+
+  const {data, error} = await db
+    .from("courses")
+    .insert({
+      title,
+      description: $("courseDescription").value.trim(),
+      level: $("courseLevel").value,
+      is_published: false
+    })
+    .select()
+    .single();
+
+  if (error) {
+    showMessage("coachMessage", "خطا: " + error.message);
+    return;
+  }
+
+  currentCourse = data;
+  courses.push(data);
+
+  showMessage(
+    "coachMessage",
+    "دوره ذخیره شد. برای هنرجوها هنوز منتشر نشده است."
+  );
+};
+
+$("addLessonBtn").onclick = async () => {
+  if (!currentUser || !currentCourse) {
+    showMessage("coachMessage", "ابتدا دوره را ایجاد یا انتخاب کن.");
+    return;
+  }
+
+  const title = $("lessonName").value.trim();
+
+  if (!title) {
+    showMessage("coachMessage", "عنوان جلسه را وارد کن.");
+    return;
+  }
+
+  const {error} = await db
+    .from("lessons")
+    .insert({
+      course_id: currentCourse.id,
+      title,
+      description: $("lessonDescription").value.trim(),
+      video_url: $("lessonVideo").value.trim(),
+      sort_order: lessons.length + 1
+    });
+
+  if (error) {
+    showMessage("coachMessage", "خطا: " + error.message);
+    return;
+  }
+
+  $("lessonName").value = "";
+  $("lessonDescription").value = "";
+  $("lessonVideo").value = "";
+
+  showMessage("coachMessage", "جلسه ذخیره شد.");
+
+  await selectCourse(currentCourse.id);
+};
+
+async function deleteLesson(id) {
+  if (!currentUser || !confirm("جلسه حذف شود؟")) return;
+
+  const {error} = await db
+    .from("lessons")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    showMessage("coachMessage", "خطا: " + error.message);
+    return;
+  }
+
+  await selectCourse(currentCourse.id);
+}
+
+window.showPage = showPage;
+window.selectCourse = selectCourse;
+window.deleteLesson = deleteLesson;
+
+start();
+</script>
+
+</body>
+</html>
