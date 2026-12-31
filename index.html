@@ -581,7 +581,33 @@ window.showPage = showPage;
 window.selectCourse = selectCourse;
 window.deleteLesson = deleteLesson;
 
-start();
+start();// تغییر رمز عبور مربی
+const resetForm = document.getElementById("resetPasswordForm");
+
+if (resetForm) {
+  resetForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const newPassword = document.getElementById("newPassword").value;
+
+    if (newPassword.length < 8) {
+      alert("رمز جدید باید حداقل ۸ کاراکتر باشد.");
+      return;
+    }
+
+    const { error } = await db.auth.updateUser({
+      password: newPassword
+    });
+
+    if (error) {
+      alert("خطا در تغییر رمز: " + error.message);
+      return;
+    }
+
+    alert("رمز عبور با موفقیت تغییر کرد.");
+    location.href = "./";
+  });
+}
 </script>
 
 </body>
