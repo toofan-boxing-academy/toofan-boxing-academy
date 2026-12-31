@@ -581,33 +581,59 @@ window.showPage = showPage;
 window.selectCourse = selectCourse;
 window.deleteLesson = deleteLesson;
 
-start();// تغییر رمز عبور مربی
-const resetForm = document.getElementById("resetPasswordForm");
+// فرم تغییر رمز مربی
+const resetBox = document.createElement("div");
 
-if (resetForm) {
-  resetForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
+resetBox.id = "resetPasswordBox";
+resetBox.style.display = "none";
+resetBox.style.padding = "20px";
+resetBox.innerHTML = `
+  <h2>تعیین رمز جدید مربی</h2>
+  <input
+    id="newCoachPassword"
+    type="password"
+    placeholder="رمز جدید، حداقل ۸ کاراکتر"
+  >
+  <button id="changeCoachPassword">ذخیره رمز جدید</button>
+  <p id="passwordMessage"></p>
+`;
 
-    const newPassword = document.getElementById("newPassword").value;
+document.body.appendChild(resetBox);
 
-    if (newPassword.length < 8) {
-      alert("رمز جدید باید حداقل ۸ کاراکتر باشد.");
+db.auth.onAuthStateChange(async (event) => {
+  if (event === "PASSWORD_RECOVERY") {
+    resetBox.style.display = "block";
+    document.getElementById("passwordMessage").textContent =
+      "رمز جدید را وارد کن.";
+  }
+});
+
+document.getElementById("changeCoachPassword").onclick =
+  async () => {
+    const password =
+      document.getElementById("newCoachPassword").value;
+
+    const message =
+      document.getElementById("passwordMessage");
+
+    if (password.length < 8) {
+      message.textContent = "رمز باید حداقل ۸ کاراکتر باشد.";
       return;
     }
 
     const { error } = await db.auth.updateUser({
-      password: newPassword
+      password: password
     });
 
     if (error) {
-      alert("خطا در تغییر رمز: " + error.message);
+      message.textContent = "خطا: " + error.message;
       return;
     }
 
-    alert("رمز عبور با موفقیت تغییر کرد.");
-    location.href = "./";
-  });
-}
+    message.textContent = "رمز جدید با موفقیت ذخیره شد.";
+  };
+
+start();
 </script>
 
 </body>
