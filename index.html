@@ -66,4 +66,4 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()
 document.getElementById("saveTitle").onclick=()=>{course=document.getElementById("courseTitle").value.trim()||"آموزش بوکس از صفر";persist();render();document.getElementById("feedback").textContent="عنوان دوره ذخیره شد."};
 document.getElementById("addLesson").onclick=()=>{const v=document.getElementById("lessonName").value.trim();if(!v)return;lessons.push(v);document.getElementById("lessonName").value="";persist();render();document.getElementById("feedback").textContent="جلسه به فهرست اضافه شد."};
 render();
-</script></body></html>
+ <script src="./config.js"></script>
