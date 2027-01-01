@@ -587,6 +587,7 @@ const resetBox = document.createElement("div");
 resetBox.id = "resetPasswordBox";
 resetBox.style.display = "none";
 resetBox.style.padding = "20px";
+
 resetBox.innerHTML = `
   <h2>تعیین رمز جدید مربی</h2>
   <input
@@ -600,13 +601,48 @@ resetBox.innerHTML = `
 
 document.body.appendChild(resetBox);
 
-db.auth.onAuthStateChange(async (event) => {
+function showResetForm() {
+  resetBox.style.display = "block";
+  document.getElementById("passwordMessage").textContent =
+    "رمز جدید را وارد کن.";
+}
+
+db.auth.onAuthStateChange((event) => {
   if (event === "PASSWORD_RECOVERY") {
-    resetBox.style.display = "block";
-    document.getElementById("passwordMessage").textContent =
-      "رمز جدید را وارد کن.";
+    showResetForm();
   }
 });
+
+async function checkRecoverySession() {
+  const hash = new URLSearchParams(
+    window.location.hash.substring(1)
+  );
+
+  const accessToken = hash.get("access_token");
+  const refreshToken = hash.get("refresh_token");
+
+  if (
+    hash.get("type") === "recovery" &&
+    accessToken &&
+    refreshToken
+  ) {
+    const { error } = await db.auth.setSession({
+      access_token: accessToken,
+      refresh_token: refreshToken
+    });
+
+    if (error) {
+      document.getElementById("passwordMessage").textContent =
+        "خطا در تأیید لینک بازیابی: " + error.message;
+      resetBox.style.display = "block";
+      return;
+    }
+
+    showResetForm();
+  }
+}
+
+checkRecoverySession();
 
 document.getElementById("changeCoachPassword").onclick =
   async () => {
@@ -621,6 +657,14 @@ document.getElementById("changeCoachPassword").onclick =
       return;
     }
 
+    const { data } = await db.auth.getSession();
+
+    if (!data.session) {
+      message.textContent =
+        "نشست بازیابی فعال نیست. باید لینک تازه دریافت کنی.";
+      return;
+    }
+
     const { error } = await db.auth.updateUser({
       password: password
     });
@@ -632,7 +676,6 @@ document.getElementById("changeCoachPassword").onclick =
 
     message.textContent = "رمز جدید با موفقیت ذخیره شد.";
   };
-
 start();
 </script>
 
