@@ -581,57 +581,80 @@ window.showPage = showPage;
 window.selectCourse = selectCourse;
 window.deleteLesson = deleteLesson;
 
-// فرم تغییر رمز مربی
+// بازیابی و تغییر رمز مربی
 const resetBox = document.createElement("div");
 
 resetBox.id = "resetPasswordBox";
+resetBox.className = "card";
 resetBox.style.display = "none";
-resetBox.style.padding = "20px";
 
 resetBox.innerHTML = `
   <h2>تعیین رمز جدید مربی</h2>
-  <input
-    id="newCoachPassword"
-    type="password"
-    placeholder="رمز جدید، حداقل ۸ کاراکتر"
-  >
-  <button id="changeCoachPassword">ذخیره رمز جدید</button>
+  <label>رمز جدید (حداقل ۸ کاراکتر)</label>
+  <input id="newCoachPassword" type="password">
+  <button id="changeCoachPassword" class="primary">
+    ذخیره رمز جدید
+  </button>
   <p id="passwordMessage"></p>
 `;
 
-document.body.appendChild(resetBox);
+document.querySelector("main").appendChild(resetBox);
 
-function showResetForm() {
-  resetBox.style.display = "block";
-  document.getElementById("passwordMessage").textContent =
-    "رمز جدید را وارد کن.";
-}
+async function handlePasswordRecovery() {
+  const params = new URLSearchParams(window.location.search);
+  const token = params.get("token");
+  const type = params.get("type");
 
-db.auth.onAuthStateChange((event, session) => {
-  if (event === "PASSWORD_RECOVERY" && session) {
-    showResetForm();
+  if (token && type === "recovery") {
+    resetBox.style.display = "block";
+    showMessage("passwordMessage", "در حال تأیید لینک بازیابی...");
+
+    const { error } = await db.auth.verifyOtp({
+      token_hash: token,
+      type: "recovery"
+    });
+
+    if (error) {
+      showMessage(
+        "passwordMessage",
+        "لینک معتبر نیست یا منقضی شده است: " + error.message
+      );
+      return;
+    }
+
+    showMessage(
+      "passwordMessage",
+      "لینک تأیید شد. رمز جدید را وارد کن."
+    );
+
+    window.history.replaceState(
+      {},
+      document.title,
+      window.location.pathname
+    );
   }
-});
+}
 
 document.getElementById("changeCoachPassword").onclick =
   async () => {
     const password =
       document.getElementById("newCoachPassword").value;
 
-    const message =
-      document.getElementById("passwordMessage");
-
     if (password.length < 8) {
-      message.textContent = "رمز باید حداقل ۸ کاراکتر باشد.";
+      showMessage(
+        "passwordMessage",
+        "رمز باید حداقل ۸ کاراکتر باشد."
+      );
       return;
     }
 
-    const { data, error: sessionError } =
-      await db.auth.getSession();
+    const { data } = await db.auth.getSession();
 
-    if (sessionError || !data.session) {
-      message.textContent =
-        "نشست بازیابی فعال نیست. لینک بازیابی را دوباره باز کن.";
+    if (!data.session) {
+      showMessage(
+        "passwordMessage",
+        "نشست بازیابی فعال نیست. لینک را دوباره باز کن."
+      );
       return;
     }
 
@@ -640,12 +663,20 @@ document.getElementById("changeCoachPassword").onclick =
     });
 
     if (error) {
-      message.textContent = "خطا: " + error.message;
+      showMessage(
+        "passwordMessage",
+        "خطا: " + error.message
+      );
       return;
     }
 
-    message.textContent =
-      "رمز جدید با موفقیت ذخیره شد.";
+    showMessage(
+      "passwordMessage",
+      "رمز جدید با موفقیت ذخیره شد."
+    );
+
+    document.getElementById("newCoachPassword").value = "";
   };
 
+handlePasswordRecovery();
 start();
