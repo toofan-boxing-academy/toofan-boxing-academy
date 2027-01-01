@@ -618,26 +618,22 @@ async function checkRecoverySession() {
     window.location.hash.substring(1)
   );
 
-  const accessToken = hash.get("access_token");
-  const refreshToken = hash.get("refresh_token");
+  db.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY" && session) {
+    showResetForm();
+  }
+});
 
-  if (
-    hash.get("type") === "recovery" &&
-    accessToken &&
-    refreshToken
-  ) {
-    const { error } = await db.auth.setSession({
-      access_token: accessToken,
-      refresh_token: refreshToken
-    });
+async function checkRecoverySession() {
+  const { data, error } = await db.auth.getSession();
 
-    if (error) {
-      document.getElementById("passwordMessage").textContent =
-        "خطا در تأیید لینک بازیابی: " + error.message;
-      resetBox.style.display = "block";
-      return;
-    }
+  if (error) {
+    document.getElementById("passwordMessage").textContent =
+      "خطا در بررسی نشست: " + error.message;
+    return;
+  }
 
+  if (data.session && window.location.hash.includes("type=recovery")) {
     showResetForm();
   }
 }
