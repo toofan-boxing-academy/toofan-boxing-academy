@@ -583,13 +583,18 @@ window.deleteLesson = deleteLesson;
 
 // فرم تغییر رمز مربی
 const resetBox = document.createElement("div");
+
 resetBox.id = "resetPasswordBox";
 resetBox.style.display = "none";
 resetBox.style.padding = "20px";
 
 resetBox.innerHTML = `
   <h2>تعیین رمز جدید مربی</h2>
-  <input id="newCoachPassword" type="password" placeholder="رمز جدید، حداقل ۸ کاراکتر">
+  <input
+    id="newCoachPassword"
+    type="password"
+    placeholder="رمز جدید، حداقل ۸ کاراکتر"
+  >
   <button id="changeCoachPassword">ذخیره رمز جدید</button>
   <p id="passwordMessage"></p>
 `;
@@ -598,7 +603,8 @@ document.body.appendChild(resetBox);
 
 function showResetForm() {
   resetBox.style.display = "block";
-  document.getElementById("passwordMessage").textContent = "رمز جدید را وارد کن.";
+  document.getElementById("passwordMessage").textContent =
+    "رمز جدید را وارد کن.";
 }
 
 db.auth.onAuthStateChange((event, session) => {
@@ -607,35 +613,39 @@ db.auth.onAuthStateChange((event, session) => {
   }
 });
 
-document.getElementById("changeCoachPassword").onclick = async () => {
-  const password = document.getElementById("newCoachPassword").value;
-  const message = document.getElementById("passwordMessage");
+document.getElementById("changeCoachPassword").onclick =
+  async () => {
+    const password =
+      document.getElementById("newCoachPassword").value;
 
-  if (password.length < 8) {
-    message.textContent = "رمز باید حداقل ۸ کاراکتر باشد.";
-    return;
-  }
+    const message =
+      document.getElementById("passwordMessage");
 
-  const { data, error: sessionError } = await db.auth.getSession();
+    if (password.length < 8) {
+      message.textContent = "رمز باید حداقل ۸ کاراکتر باشد.";
+      return;
+    }
 
-  if (sessionError || !data.session) {
-    message.textContent = "نشست بازیابی فعال نیست. لینک بازیابی را دوباره باز کن.";
-    return;
-  }
+    const { data, error: sessionError } =
+      await db.auth.getSession();
 
-  const { error } = await db.auth.updateUser({ password });
+    if (sessionError || !data.session) {
+      message.textContent =
+        "نشست بازیابی فعال نیست. لینک بازیابی را دوباره باز کن.";
+      return;
+    }
 
-  if (error) {
-    message.textContent = "خطا: " + error.message;
-    return;
-  }
+    const { error } = await db.auth.updateUser({
+      password: password
+    });
 
-  message.textContent = "رمز جدید با موفقیت ذخیره شد.";
-};
+    if (error) {
+      message.textContent = "خطا: " + error.message;
+      return;
+    }
+
+    message.textContent =
+      "رمز جدید با موفقیت ذخیره شد.";
+  };
 
 start();
-start();
-</script>
-
-</body>
-</html>
